@@ -1,6 +1,7 @@
 package com.juggle.im.example.sensitive;
 
 import com.juggle.im.JuggleIm;
+import com.juggle.im.example.ExampleConfig;
 import com.juggle.im.models.ResponseResult;
 import com.juggle.im.models.sensitiveword.SensitiveWordFileReq;
 
@@ -10,15 +11,11 @@ import java.io.IOException;
 
 public class SensitiveExample {
 
-    private static final String APP_KEY = "test";
-    private static final String APP_SECRET = "myn8SP70TXtSZnn7";
-    private static final String PREFIX_API = "http://127.0.0.1:8082";
-
     public SensitiveExample() {
     }
 
     public static void main(String[] args) throws Exception {
-        JuggleIm sdk = new JuggleIm(APP_KEY, APP_SECRET, PREFIX_API);
+        JuggleIm sdk = ExampleConfig.fromEnvironment();
 
         // wordType 1 拦截
         // wordType 2 替换

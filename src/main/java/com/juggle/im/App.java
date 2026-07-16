@@ -1,5 +1,6 @@
 package com.juggle.im;
 
+import com.juggle.im.example.ExampleConfig;
 import com.juggle.im.models.user.UserInfo;
 import com.juggle.im.models.user.UserInfoResult;
 import com.juggle.im.models.user.UserTokenResult;
@@ -12,7 +13,7 @@ public class App
 {
     public static void main( String[] args )
     {
-        JuggleIm sdk = new JuggleIm("appkey", "appsecret", "http://127.0.0.1:8082");
+        JuggleIm sdk = ExampleConfig.fromEnvironment();
         try {
            UserTokenResult result = sdk.user.register(new UserInfo("userid1", "user1", ""));
 
